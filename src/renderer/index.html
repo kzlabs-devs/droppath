@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DropPath — Kaze Labs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Titlebar -->
+    <header class="titlebar">
+      <div class="brand">
+        <img src="../../assets/kzlabs_logo.svg" alt="Kaze Labs" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">DropPath</span>
+          <span class="brand-sub">Kaze Labs · Context Hygiene</span>
+        </div>
+      </div>
+      <div class="window-controls">
+        <button id="btn-pin" class="ctrl-pill active" title="Toggle Always On Top">Pinned</button>
+        <button id="btn-min" class="ctrl-icon" title="Minimize" aria-label="Minimize">−</button>
+        <button id="btn-close" class="ctrl-icon close" title="Close" aria-label="Close">×</button>
+      </div>
+    </header>
+
+    <!-- Target folder & copy mode -->
+    <section class="toolbar-row">
+      <div class="folder-box">
+        <span id="folder-path" class="folder-path" title="Output folder">Loading…</span>
+        <button id="btn-change-folder" class="mini-btn">Change</button>
+        <button id="btn-open-folder" class="mini-btn">Open</button>
+      </div>
+      <div class="mode-toggle" role="group" aria-label="Copy format">
+        <button id="mode-plain" class="mode-btn" data-mode="plain">Path</button>
+        <button id="mode-at" class="mode-btn active" data-mode="at_path">@Path</button>
+      </div>
+    </section>
+
+    <!-- Unified Input Zone -->
+    <main class="input-card" id="drop-zone">
+      <div class="input-header">
+        <span class="input-label" id="input-label">Text, screenshot (Ctrl+V), or drop a file</span>
+        <div class="input-meta">
+          <span id="input-stats" class="stats-pill">Empty</span>
+          <button id="btn-clear" class="link-btn hidden" title="Clear input">Clear</button>
+        </div>
+      </div>
+
+      <!-- Text mode -->
+      <textarea
+        id="text-input"
+        class="text-input"
+        placeholder="Paste long logs, code, notes, or press Ctrl+V with a screenshot…"
+        spellcheck="false"
+      ></textarea>
+
+      <!-- Image preview mode -->
+      <div id="image-stage" class="image-stage hidden">
+        <div class="image-preview-wrap">
+          <img id="image-preview" alt="Clipboard screenshot preview" />
+          <span id="image-dims" class="image-dims">PNG</span>
+        </div>
+        <input
+          id="image-note"
+          type="text"
+          class="note-input"
+          placeholder="Optional companion .md note for this screenshot…"
+        />
+      </div>
+
+      <!-- Suffix row -->
+      <div class="suffix-row">
+        <label for="suffix-input" class="suffix-label">Suffix</label>
+        <input
+          id="suffix-input"
+          type="text"
+          class="suffix-input"
+          maxlength="32"
+          placeholder="clip"
+          spellcheck="false"
+        />
+        <span id="filename-preview" class="filename-preview">YYYY-MM-DD_HH-MM-SS_clip.md</span>
+      </div>
+    </main>
+
+    <!-- Primary Actions -->
+    <section class="actions-row">
+      <button id="btn-paste" class="btn btn-secondary">Paste</button>
+      <button id="btn-save" class="btn btn-gold">Save &amp; Copy</button>
+      <button id="btn-append" class="btn btn-secondary" title="Add separated by --- to the last text file">+ Add to Last</button>
+    </section>
+
+    <!-- Epic-inspired ENIG Gold Segmented Wave Loader -->
+    <section class="status-card">
+      <div id="led-bar" class="led-bar" aria-hidden="true"></div>
+      <div id="status-text" class="status-text">Ready · Alt+Shift+V to summon</div>
+    </section>
+
+    <!-- Bottom Tabs: Recent | Snippets -->
+    <section class="tabs-section">
+      <div class="tabs-header">
+        <button id="tab-recent" class="tab-btn active" data-tab="recent">Recent</button>
+        <button id="tab-snippets" class="tab-btn" data-tab="snippets">Snippets</button>
+      </div>
+
+      <div id="panel-recent" class="tab-panel">
+        <ul id="recent-list" class="recent-list"></ul>
+      </div>
+
+      <div id="panel-snippets" class="tab-panel hidden">
+        <div id="snippets-list" class="snippets-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

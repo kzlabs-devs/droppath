@@ -1,0 +1,15 @@
+{
+  "name": "droppath",
+  "version": "1.0.0",
+  "description": "Compact always-on-top desktop utility for AI agent context hygiene: saves long text or screenshots locally and copies clean @file paths.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/helpers.test.js"
+  },
+  "author": "Kaze Labs",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.1"
+  }
+}

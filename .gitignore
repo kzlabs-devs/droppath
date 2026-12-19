@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Local user configuration & logs
+*-config.json
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.bak
+*.swp
