@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/kzlabs_logo.svg" alt="Kaze Labs — DropPath" width="64" height="64" />
+  <img src="./assets/kzlabs_logo_512.png" alt="Kaze Labs — DropPath" width="64" height="64" />
 </p>
 
 <h1 align="center">DropPath</h1>
